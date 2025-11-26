@@ -1,0 +1,44 @@
+---
+title: "demo"
+format: html
+editor: visual
+editor_options: 
+  chunk_output_type: console
+---
+
+# Version control in RStudio
+
+## Getting started with `usethis`
+
+```{r}
+library(usethis)
+```
+
+
+### Check Git installation
+
+```{r}
+usethis::git_sitrep()
+```
+
+### Initialize Git in Your Project
+
+```{r}
+usethis::use_git()
+
+```
+
+in the terminal: `git init`
+
+This will:
+
+Creates a .git folder.
+Adds .gitignore.
+Makes an initial commit.
+
+### Connect to GitHub
+
+```{r}
+
+```
+

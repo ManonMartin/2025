@@ -1,0 +1,199 @@
+---
+title: ''
+output: html_document
+date: "2025-11-24"
+---
+
+https://docs.github.com/fr/copilot/how-tos/manage-your-account/get-free-access-to-copilot-pro
+
+configuration + git clone repo + Gestion des conflits: https://thinkr.fr/travailler-avec-git-via-rstudio-et-versionner-son-code/
+
+
+# Git/GitHub
+
+We assume the following:
+
+You’ve registered a free GitHub account (chapter 4).
+You’ve installed/updated R and RStudio (chapter 5).
+You’ve installed Git (chapter 6).
+You’ve introduced yourself to Git (chapter 7).
+You’ve confirmed that you can push to / pull from GitHub from the command line (chapter 11).
+
+
+A GitHub account:
+
+Sign up on GitHub
+
+# R projects
+
+## package usethis
+
+workflow package: it automates repetitive tasks that arise during project setup and development, both for R packages and non-package projects.
+
+## work with Git
+
+## Initialize a Git Repository
+
+The use_git() function will add a Git repository (often referred to as a “repo”) to an existing RStudio project. Here I’ll create a new project and then initialize a Git repo.
+
+## Connect RStudio and GitHub
+
+### Create a Personal Access Token (PAT) on GitHub
+
+To generate a personal access token, use the create_github_token() function from usethis.
+This will take you to the appropriate page on the GitHub website, where you’ll give your token a name and copy it (don’t lose it because it will never appear again!).
+
+### Store Personal Access Token to Connect RStudio and GitHub
+
+Now that you’ve created a Personal Access Token, we need to store it so that RStudio can access it and know to connect to your GitHub account. The gitcreds_set() function from the gitcreds package will help you here. You’ll enter your GitHub username and the Personal Access Token as your password (NOT your GitHub password, as I initially thought). Once you’ve done all of this, you have connected RStudio to GitHub!
+
+## create a new project
+
+The most straightforward way to use RStudio and GitHub together is to create a repo on GitHub first. Create the repo, then when you start a new project in RStudio, use the version control option, enter your repo URL, and you're good to go.
+
+## (clone (or fork) a project from GitHub)
+
+https://happygitwithr.com/rstudio-git-github.html#clone-the-test-github-repository-to-your-computer-via-rstudio
+
+
+
+## General Workflow
+
+Make local changes, save, commit
+
+Push
+pull
+
+View history
+
+Gestion des conflits
+
+change branches
+
+# IA and RStudio
+
+
+Practical Use Cases
+
+Data Cleaning: Ask AI to write code for handling missing values.
+Visualization: Generate ggplot2 code for complex plots.
+Modeling: Get AI to suggest machine learning workflows in R.
+Documentation: Use AI to explain your code or create comments.
+
+
+## GitHub copilot
+
+
+Works inside RStudio for code suggestions.
+Requires a GitHub account and Copilot subscription.
+Setup:
+
+Install the Copilot plugin for RStudio.
+Sign in with GitHub and authorize Copilot.
+Start typing in RStudio; Copilot suggests code inline.
+
+## chattr Package (Posit AI)
+
+Lets you chat with AI models (GPT-3.5, GPT-4, Copilot) inside RStudio.
+Runs as a Shiny app in the Viewer pane.
+Install and run:
+
+
+Install and load chattr
+install.packages("chattr")
+library(chattr)
+
+Set Up API Access
+gpt41-mini refers to an OpenAI model, so you need an OpenAI API key:
+
+Create an account at OpenAI.
+Generate an API key.
+Store it in your environment:
+
+Sys.setenv(OPENAI_API_KEY = "your_api_key_here")
+
+Configure chattr to Use GPT-4.1 Mini
+
+chattr_use("gpt41-mini")
+chattr_app()
+
+You can select models (Copilot, GPT-4, etc.) and interact via a chat interface.
+Features:
+
+Copy AI-generated code directly into your script.
+Customize prompts and settings.
+
+## Positron
+
+What is Positron?
+Positron is a free, modern IDE for R and Python, built on VS Code and tailored for data science. It includes:
+
+Integrated AI assistance for code generation and debugging.
+Support for R, Python, Quarto, and Git/GitHub.
+Familiar features for RStudio users, plus VS Code extensions.
+
+AI Features in Positron
+Positron introduces agentic AI capabilities:
+
+Positron Assistant:
+
+Inline code completions powered by GitHub Copilot.
+Chat and agent mode powered by Anthropic Claude.
+Helps with:
+
+Generating/refactoring R or Python code.
+Debugging and explaining errors.
+Suggesting next steps in data workflows. [r-bloggers.com]
+
+
+
+
+Databot for automating repetitive tasks.
+AI-driven data exploration and visualization. [youtube.com]
+
+
+3. Setting Up AI in Positron
+Step 1: Install Positron
+
+Download from Posit’s official site.
+Install R and Python if not already installed.
+Optional: Install RTools for building packages. [youtube.com]
+
+Step 2: Enable Positron Assistant
+
+Open Command Palette (Cmd/Ctrl + Shift + P).
+Search for: Positron Assistant: Configure Language Model Providers.
+Connect:
+
+GitHub Copilot (OAuth login).
+Anthropic Claude (API key).
+
+
+After setup, you can:
+
+Use inline completions (start typing and accept suggestions with Tab).
+Open chat panel for conversational coding. [r-bloggers.com]
+
+
+
+
+4. Practical AI Workflows
+
+Generate R code:
+
+Write a comment like # Create a ggplot histogram of mpg by cyl → AI suggests full code.
+
+
+Debugging:
+
+Paste error message in chat → AI explains and fixes.
+
+
+Build R packages:
+
+Use agent mode to scaffold package structure.
+
+
+Automate reports:
+
+Combine AI with Quarto for dynamic dashboards.
